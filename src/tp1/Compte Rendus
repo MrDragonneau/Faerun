@@ -1,0 +1,7 @@
+Combien de constructeurs différents propose la classe Scanner ?
+    14
+Parmi toutes les méthodes fournies par cette classe, quelles sont celles que vous avez utilisées en R1.01 ?
+    nextBoolean()
+    nextFloat()
+    nextInt()
+    nextLine()
