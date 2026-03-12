@@ -17,6 +17,9 @@ public class TestIterator {
     // Création d'une deuxième liste d'entiers
         ArrayList<Integer> deuxiemeListeDEntiers = new ArrayList<>(premiereListeDEntiers);
 
+    // Création d'une deuxième liste d'entiers
+        ArrayList<Integer> troisiemeListeDEntiers = new ArrayList<>(premiereListeDEntiers);
+
     // Affichage de la première liste d'entiers
         CollectionUtilitaire.afficheCollection("Première liste d'entiers :", premiereListeDEntiers);
 
@@ -44,13 +47,26 @@ public class TestIterator {
 //                deuxiemeListeDEntiers.remove(i);
 //            i++;
 //        }
-        Iterator i = deuxiemeListeDEntiers.iterator();
-        while (i.hasNext()){
-            if ((int)i.next() < 10)
-                i.remove();
+        Iterator y = deuxiemeListeDEntiers.iterator();
+        while (y.hasNext()){
+            if ((int)y.next() < 10)
+                y.remove();
         }
 
     // Affichage de la 2ème liste d'entiers après filtre
         CollectionUtilitaire.afficheCollection("Deuxième liste d'entiers après filtre :", deuxiemeListeDEntiers);
+
+    // Affichage de la troisième liste d'entiers
+        CollectionUtilitaire.afficheCollection("Troisième liste d'entiers :", troisiemeListeDEntiers);
+
+    // Enlever les entiers inferieurs à 10 dans la 1ère liste d'entiers en utilisant un FOR
+        for (Iterator i = troisiemeListeDEntiers.iterator(); i.hasNext(); ) {
+            if ((int)i.next() < 10)
+                i.remove();
+        }
+    // Affichage de la 2ème liste d'entiers après filtre
+        CollectionUtilitaire.afficheCollection("Troisième liste d'entiers après filtre :", troisiemeListeDEntiers);
+
+
     }
 }
