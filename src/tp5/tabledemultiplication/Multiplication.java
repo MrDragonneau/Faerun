@@ -15,6 +15,6 @@ public class Multiplication {
 
     @Override
     public String toString() {
-        return "";
+        return terme1 + " * " + terme2 + " = ";
     }
 }
