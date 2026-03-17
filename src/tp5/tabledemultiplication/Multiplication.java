@@ -10,7 +10,10 @@ public class Multiplication {
         this.terme2 = terme2;
     }
 
-    public void setReponseUtilisateur(Integer reponseUtilisateur) {this.reponseUtilisateur = reponseUtilisateur;}
+    public void setReponseUtilisateur(Integer reponseUtilisateur, boolean modeSansErreur) throws ErreurMultiplicationException {
+        if (!(reponseUtilisateur == terme1*terme2) && modeSansErreur)
+            throw new ErreurMultiplicationException("Réponse fausse");
+        this.reponseUtilisateur = reponseUtilisateur;}
     public boolean isReponseJuste(){return reponseUtilisateur == terme1*terme2;}
 
     @Override
