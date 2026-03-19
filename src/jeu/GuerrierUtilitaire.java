@@ -1,6 +1,4 @@
-package tp3.etudiant;
-
-import jeu.Guerrier;
+package jeu;
 
 import java.util.Random;
 

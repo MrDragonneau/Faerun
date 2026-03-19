@@ -1,7 +1,5 @@
 package jeu;
 
-import tp3.etudiant.GuerrierUtilitaire;
-
 public class TestGuerrier {
     public static void main(String[] args) {
         Guerrier g1 = new Guerrier();

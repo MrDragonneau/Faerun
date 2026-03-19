@@ -1,5 +1,4 @@
 package jeu;
-import tp3.etudiant.GuerrierUtilitaire;
 
 /**
  * Classe guerrier permettant des combats entre 2 guerriers avec gestion des points de vie de la force.
