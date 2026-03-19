@@ -1,15 +1,28 @@
 package tp6;
 
+import java.io.FileInputStream;
+import java.io.IOException;
 import java.util.Random;
 import java.util.logging.Level;
+import java.util.logging.LogManager;
 import java.util.logging.Logger;
 
 public class TestLogging {
 
     private static Logger LOGGER = Logger.getLogger(TestLogging.class.getPackageName());
 
+    private static final LogManager logManager = LogManager.getLogManager();
+
+    // Configuration du logger
+    static{
+        try {
+            logManager.readConfiguration( new FileInputStream("conf/debug-logging.properties") );
+        } catch ( IOException exception ) {
+            LOGGER.log( Level.SEVERE, "Cannot read configuration file", exception );
+        }
+    }
+
     public static void main(String[] args) {
-        LOGGER.log(Level.INFO, "Mon premier log !" );
         Random random = new Random();
         int dividende = random.nextInt(9)+1;
         int diviseur = random.nextInt(3);
