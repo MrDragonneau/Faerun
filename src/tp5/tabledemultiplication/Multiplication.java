@@ -14,6 +14,7 @@ public class Multiplication {
         if (!(reponseUtilisateur == terme1*terme2) && modeSansErreur)
             throw new ErreurMultiplicationException("Réponse fausse");
         this.reponseUtilisateur = reponseUtilisateur;}
+
     public boolean isReponseJuste(){return reponseUtilisateur == terme1*terme2;}
 
     @Override
