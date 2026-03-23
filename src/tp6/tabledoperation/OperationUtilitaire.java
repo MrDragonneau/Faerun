@@ -1,6 +1,13 @@
 package tp6.tabledoperation;
 
+import tp6.TestLogging;
+
+import java.io.FileInputStream;
+import java.io.IOException;
 import java.util.Random;
+import java.util.logging.Level;
+import java.util.logging.LogManager;
+import java.util.logging.Logger;
 
 public class OperationUtilitaire {
     private static final Random random = new Random();
@@ -17,4 +24,5 @@ public class OperationUtilitaire {
     public static double arrondir(double valeur) {
         return (double) Math.round(valeur * ARRONDI) / ARRONDI;
     }
+
 }
