@@ -34,8 +34,11 @@ public abstract class Operation {
     }
 
     public void setReponseUtilisateur(double reponseUtilisateur, boolean modeSansErreur) throws ErreurOperationException{
-        if (!(reponseUtilisateur==OperationUtilitaire.arrondir(calculResultat())) && modeSansErreur)
+        if (!(reponseUtilisateur==OperationUtilitaire.arrondir(calculResultat())) && modeSansErreur) {
+            LOGGER.log(Level.WARNING, "Une réponse fausse de l'utilisateur");
             throw new ErreurOperationException("Réponse fausse");
+        }
+        LOGGER.log(Level.INFO, "Une réponse juste de l'utilisateur");
         this.reponseUtilisateur = reponseUtilisateur;}
 
     public boolean existeReponseUtilisateur(){return reponseUtilisateur != null;}

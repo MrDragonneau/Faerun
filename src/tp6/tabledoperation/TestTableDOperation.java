@@ -117,8 +117,11 @@ public class TestTableDOperation {
 
         System.out.print("Mode sans erreur true ou false ? ");
         boolean modeSansErreur = ModeSansErreur();
+        LOGGER.log(Level.INFO, "Mode sans erreur : " + modeSansErreur);
+
 
         TableDOperation tableDOperation = new TableDOperation(transRep(rep));
+
         if (modeSansErreur){
             for (int i = 0; i < 5; i++)
                 demandeReponseUtilisateur(tableDOperation.getOperation(i));
