@@ -1,5 +1,7 @@
 package tp6.tabledoperation;
 
+import tp5.tabledemultiplication.ErreurMultiplicationException;
+import tp5.tabledemultiplication.Multiplication;
 import tp6.TestLogging;
 
 import java.io.FileInputStream;
@@ -63,6 +65,47 @@ public class TestTableDOperation {
         }
     }
 
+
+    public static boolean ModeSansErreur(){
+        Boolean modeSansErreur = null;
+        try {
+            modeSansErreur = lec.nextBoolean(); lec.nextLine();
+            return modeSansErreur;
+        } catch (Exception InputMismatchException) {
+            System.out.print("Merci de répondre par true ou false ? ");
+            lec.nextLine();
+            return ModeSansErreur();
+        }
+    }
+
+    public static double ReponseUtilisateur(Operation operation){
+        double reponseUtilisateur = 0;
+        try {
+            reponseUtilisateur = lec.nextDouble(); lec.nextLine();
+            return reponseUtilisateur;
+        } catch (Exception InputMismatchException) {
+            System.out.println("Votre réponse n'est pas correcte, réessayer !");
+            System.out.print(operation);
+            lec.nextLine();
+            return ReponseUtilisateur(operation);
+        }
+    }
+
+
+    private static void demandeReponseUtilisateur(Operation operation){
+
+        System.out.print(operation);
+
+        double reponseUtilisateur = ReponseUtilisateur(operation);
+
+        try {
+            operation.setReponseUtilisateur(reponseUtilisateur, true);
+        }catch (ErreurOperationException e){
+            System.out.println("Votre réponse n'est pas correcte, réessayer !");
+            demandeReponseUtilisateur(operation);
+        }
+    }
+
     public static void main(String[] args) {
         int rep = 0;
         System.out.print("Addition (1) ou Soustraction (2) ou Multiplication (3) ? : ");
@@ -72,12 +115,22 @@ public class TestTableDOperation {
                 System.out.print("Merci de répondre 1 ou 2 ou 3 ! ");
         }while (rep != 1 && rep != 2 && rep != 3);
 
+        System.out.print("Mode sans erreur true ou false ? ");
+        boolean modeSansErreur = ModeSansErreur();
+
         TableDOperation tableDOperation = new TableDOperation(transRep(rep));
-        for (int i = 0; i < 5; i++) {
-            System.out.print(tableDOperation.getOperation(i));
-            tableDOperation.getOperation(i).setReponseUtilisateur(DoubleSansCrash());
+        if (modeSansErreur){
+            for (int i = 0; i < 5; i++)
+                demandeReponseUtilisateur(tableDOperation.getOperation(i));
+        }else{
+            for (int i = 0; i < 5; i++) {
+                try {
+                    System.out.print(tableDOperation.getOperation(i));
+                    tableDOperation.getOperation(i).setReponseUtilisateur(DoubleSansCrash(), false);
+                    System.out.println("Nombre de réponses justes : " + tableDOperation.getNbReponsesJustes());
+                } catch (ErreurOperationException e) {}
+            }
         }
-        System.out.println("Nombre de réponses justes : " + tableDOperation.getNbReponsesJustes());
 
 
     }

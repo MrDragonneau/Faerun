@@ -1,5 +1,6 @@
 package tp6.tabledoperation;
 
+import tp5.tabledemultiplication.ErreurMultiplicationException;
 import tp6.TestLogging;
 
 import java.io.FileInputStream;
@@ -32,7 +33,11 @@ public abstract class Operation {
 
     }
 
-    public void setReponseUtilisateur(double reponseUtilisateur) {this.reponseUtilisateur = reponseUtilisateur;}
+    public void setReponseUtilisateur(double reponseUtilisateur, boolean modeSansErreur) throws ErreurOperationException{
+        if (!(reponseUtilisateur==OperationUtilitaire.arrondir(calculResultat())) && modeSansErreur)
+            throw new ErreurOperationException("Réponse fausse");
+        this.reponseUtilisateur = reponseUtilisateur;}
+
     public boolean existeReponseUtilisateur(){return reponseUtilisateur != null;}
     public boolean isReponseJuste(){
         if (existeReponseUtilisateur())
