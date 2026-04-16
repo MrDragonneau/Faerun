@@ -28,7 +28,7 @@ public class GuerrierUtilitaire {
     }
 
     /**
-     * Affiche les attributs d'un guerrier (<code>force</code> et <code>pointsDeVie</code>)
+     * Affiche les attributs d'un {@link Guerrier} (<code>force</code> et <code>pointsDeVie</code>)
      * @param unite
      */
     public static void printUnite(Guerrier unite){

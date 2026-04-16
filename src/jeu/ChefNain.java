@@ -1,12 +1,12 @@
 package jeu;
 
 /**
- * Classe Nain héritant de la classe Nain, un chef nain subit 2 fois moins de dégats qu'un nain classique
+ * Classe ChefNain héritant de la classe {@link Nain}, un chef nain subit 2 fois moins de dégats qu'un nain classique
  */
 public class ChefNain extends Nain{
 
     /**
-     * Réecriture de la fonction subirDegats, un ChefNain divise par deux les dégats subits
+     * Réecriture de la fonction subirDegats, un {@link ChefNain} divise par deux les dégats subits
      * @param degats
      */
     @Override

@@ -1,12 +1,12 @@
 package jeu;
 
 /**
- * Classe Nain héritant de la classe Guerrier, un nain subit 2 fois moins de dégats qu'un guerrier classique
+ * Classe Nain héritant de la classe {@link Guerrier}, un nain subit 2 fois moins de dégats qu'un guerrier classique
  */
 public class Nain extends Guerrier{
 
     /**
-     * Réecriture de la fonction subirDegats, un Nain divise par deux les dégats subits
+     * Réecriture de la fonction subirDegats, un {@link Nain} divise par deux les dégats subits
      * @param degats
      */
     @Override

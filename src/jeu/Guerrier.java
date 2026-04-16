@@ -18,7 +18,7 @@ public abstract class Guerrier {
 
     //getters
     /**
-     * Renvoie la force d'un guerrier
+     * Renvoie la force d'un {@link Guerrier}
      * @return <code>force</code>
      */
     public int getForce() {
@@ -26,7 +26,7 @@ public abstract class Guerrier {
     }
 
     /**
-     * Renvoie les points de vie d'un guerrier
+     * Renvoie les points de vie d'un {@link Guerrier}
      * @return <code>pointsDeVie</code>
      */
     public int getPointsDeVie() {
@@ -36,7 +36,7 @@ public abstract class Guerrier {
 
     //setters
     /**
-     * Attribuer le paramètre pointsDeVie a la variable pointsDeVie d'un guerrier
+     * Attribuer le paramètre pointsDeVie a la variable pointsDeVie d'un {@link Guerrier}
      * @param pointsDeVie
      */
     public void setPointsDeVie(int pointsDeVie) {
@@ -46,7 +46,7 @@ public abstract class Guerrier {
 
     //autres méthodes
     /**
-     * Renvoie true si les points de vie du guerrier sont supérieurs à 0, false si les points de vie sont égaux ou inférieurs à 0
+     * Renvoie true si les points de vie du {@link Guerrier} sont supérieurs à 0, false si les points de vie sont égaux ou inférieurs à 0
      * @return pointsDeVie>0 (<code>true</code> ou <code>false</code>)
      */
     public boolean estVivant(){
@@ -54,17 +54,17 @@ public abstract class Guerrier {
     }
 
     /**
-     * Permet à un guerrier d'attaquer le guerrier en paramètre, le guerrier en paramètre subit les dégâts
+     * Permet à un {@link Guerrier} d'attaquer le {@link Guerrier} en paramètre, le {@link Guerrier} en paramètre subit les dégâts
      * @param autreGuerrier
      */
     public void attaquer(Guerrier autreGuerrier){
         //appel de la fonction subirDegats sur le Guerrier passé en paramètre avec un de3 de force
-        // (on lance x fois un dé à trois faces, x étant la valeur de la force du geurier)
+        // (on lance x fois un dé à trois faces, x étant la valeur de la force du guerrier)
         autreGuerrier.subirDegats(GuerrierUtilitaire.de3(getForce()));
     }
 
     /**
-     * Permet à un guerrier de subir des dégâts, set la variable <code>pointsDeVie</code> à 0 si les dégâts subits sont supérieurs aux points de vie
+     * Permet à un {@link Guerrier} de subir des dégâts, set la variable <code>pointsDeVie</code> à 0 si les dégâts subits sont supérieurs aux points de vie
      * @param degats
      */
     protected void subirDegats(int degats){
