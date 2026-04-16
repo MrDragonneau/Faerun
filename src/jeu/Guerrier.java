@@ -21,13 +21,17 @@ public abstract class Guerrier {
      * Renvoie la force d'un guerrier
      * @return <code>force</code>
      */
-    public int getForce() {return force;}
+    public int getForce() {
+        return force;
+    }
 
     /**
      * Renvoie les points de vie d'un guerrier
      * @return <code>pointsDeVie</code>
      */
-    public int getPointsDeVie() {return pointsDeVie;}
+    public int getPointsDeVie() {
+        return pointsDeVie;
+    }
 
 
     //setters
@@ -35,7 +39,9 @@ public abstract class Guerrier {
      * Attribuer le paramètre pointsDeVie a la variable pointsDeVie d'un guerrier
      * @param pointsDeVie
      */
-    public void setPointsDeVie(int pointsDeVie) {this.pointsDeVie = pointsDeVie;}
+    public void setPointsDeVie(int pointsDeVie) {
+        this.pointsDeVie = pointsDeVie;
+    }
 
 
     //autres méthodes
@@ -43,13 +49,17 @@ public abstract class Guerrier {
      * Renvoie true si les points de vie du guerrier sont supérieurs à 0, false si les points de vie sont égaux ou inférieurs à 0
      * @return pointsDeVie>0 (<code>true</code> ou <code>false</code>)
      */
-    public boolean estVivant(){return getPointsDeVie()>0;}
+    public boolean estVivant(){
+        return getPointsDeVie()>0;
+    }
 
     /**
      * Permet à un guerrier d'attaquer le guerrier en paramètre, le guerrier en paramètre subit les dégâts
      * @param autreGuerrier
      */
     public void attaquer(Guerrier autreGuerrier){
+        //appel de la fonction subirDegats sur le Guerrier passé en paramètre avec un de3 de force
+        // (on lance x fois un dé à trois faces, x étant la valeur de la force du geurier)
         autreGuerrier.subirDegats(GuerrierUtilitaire.de3(getForce()));
     }
 
@@ -58,6 +68,8 @@ public abstract class Guerrier {
      * @param degats
      */
     protected void subirDegats(int degats){
+        //Si les dégats sont supérieurs aux points de vie alors les points de vie sont mis à 0 (pour éviter les valeurs négatives)
+        //Sinon on soustrait les dégats aux points de vie
         if ((getPointsDeVie()-degats)<=0)
             setPointsDeVie(0);
         else
