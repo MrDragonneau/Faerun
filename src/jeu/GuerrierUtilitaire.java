@@ -19,12 +19,12 @@ public class GuerrierUtilitaire {
      * @return <code>int</code> (somme de tout les lancés)
      */
     public static int de3(int nbLancers){
-        int res = 0;
+        int result = 0;
 
         for (int i = 0; i < nbLancers; i++)
-            res += GuerrierUtilitaire.de3();
+            result += GuerrierUtilitaire.de3();
 
-        return res;
+        return result;
     }
 
     /**
