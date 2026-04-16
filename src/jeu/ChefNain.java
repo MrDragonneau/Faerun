@@ -1,9 +1,9 @@
 package jeu;
 
-public class ChefNain extends Guerrier{
+public class ChefNain extends Nain{
 
     @Override
     protected void subirDegats(int degats){
-        super.subirDegats(degats/4);
+        super.subirDegats(degats/2);
     }
 }

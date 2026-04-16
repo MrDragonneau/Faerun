@@ -1,9 +1,9 @@
 package jeu;
 
-public class ChefElfe extends Guerrier{
+public class ChefElfe extends Elfe{
 
     @Override
     public int getForce(){
-        return super.getForce()*4;
+        return super.getForce()*2;
     }
 }
