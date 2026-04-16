@@ -130,9 +130,9 @@ public class TestTableDOperation {
                 try {
                     System.out.print(tableDOperation.getOperation(i));
                     tableDOperation.getOperation(i).setReponseUtilisateur(DoubleSansCrash(), false);
-                    System.out.println("Nombre de réponses justes : " + tableDOperation.getNbReponsesJustes());
                 } catch (ErreurOperationException e) {}
             }
+            System.out.println("Nombre de réponses justes : " + tableDOperation.getNbReponsesJustes());
         }
 
 
