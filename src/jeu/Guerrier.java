@@ -4,7 +4,7 @@ package jeu;
  * Classe guerrier permettant des combats entre 2 guerriers avec gestion des points de vie de la force.
  */
 
-public class Guerrier {
+public abstract class Guerrier {
     //attributs
     private int force;
     private int pointsDeVie;
