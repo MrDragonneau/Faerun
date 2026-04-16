@@ -43,14 +43,14 @@ public abstract class Guerrier {
      * Renvoie true si les points de vie du guerrier sont supérieurs à 0, false si les points de vie sont égaux ou inférieurs à 0
      * @return pointsDeVie>0 (<code>true</code> ou <code>false</code>)
      */
-    public boolean estVivant(){return pointsDeVie>0;}
+    public boolean estVivant(){return getPointsDeVie()>0;}
 
     /**
      * Permet à un guerrier d'attaquer le guerrier en paramètre, le guerrier en paramètre subit les dégâts
      * @param autreGuerrier
      */
     public void attaquer(Guerrier autreGuerrier){
-        autreGuerrier.subirDegats(GuerrierUtilitaire.de3(force));
+        autreGuerrier.subirDegats(GuerrierUtilitaire.de3(getForce()));
     }
 
     /**
@@ -58,10 +58,10 @@ public abstract class Guerrier {
      * @param degats
      */
     protected void subirDegats(int degats){
-        if ((pointsDeVie-degats)<=0)
+        if ((getPointsDeVie()-degats)<=0)
             setPointsDeVie(0);
         else
-            setPointsDeVie(pointsDeVie-degats);
+            setPointsDeVie(getPointsDeVie()-degats);
     }
 
 }
