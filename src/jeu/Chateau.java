@@ -27,6 +27,7 @@ public class Chateau {
 
     public Chateau(Couleur couleur) {
         this.couleur = couleur;
+        ressources = RESSOURCESINITIAL;
     }
 
 
@@ -71,8 +72,6 @@ public class Chateau {
      */
     public ArrayList<Guerrier> entrainer(){
 
-        //TODO fix off by one error
-
         //déclarations variables locales
         ArrayList<Guerrier> guerriersNovice = getGuerriersNovice(); //on attribue une variable locale
         // guerrierNovice puisque sinon on affecterait la taille de la liste pendant la boucle if et
@@ -85,14 +84,15 @@ public class Chateau {
         for (int i = 0; i < getGuerriersNovice().size(); i++) {
             if (guerriersNovice.get(i).getRessourcesPourEntrainement() <= ressources){
                 entrainer.add(guerriersNovice.get(i));
+                ressources -= guerriersNovice.get(i).getRessourcesPourEntrainement();
                 guerriersNovice.remove(i);
             }
         }
-        //on incremente les ressources (puisque un tour s'est écoulé. On entraine une fois par tour)
+        //On incrémente les ressources (puisque un tour s'est écoulé). On entraine une fois par tour)
         incrementerRessources();
-        //on attribue la nouvelle liste de guerrier novices sans les guerriers entrainés
+        //On attribue la nouvelle liste de guerrier novices sans les guerriers entrainés
         this.guerriersNovice = guerriersNovice;
-        //on renvoie la liste des guerriers entrainés
+        //On renvoie la liste des guerriers entrainés
         return entrainer;
     }
 

@@ -60,24 +60,22 @@ public class TestEtape3 {
         //initialisation d'un tour
         ArrayList<Guerrier> guerriersBleu = new ArrayList<>();
         ArrayList<Guerrier> guerriersRouge = new ArrayList<>();
+
         for (int i = 0; !bleu.getGuerriersNovice().isEmpty() || !rouge.getGuerriersNovice().isEmpty(); i++) {
-            if (i>0)
-                System.out.println("\nTour " + i);
+
+            System.out.println("\nTour " + (i+1));
             guerriersBleu.addAll(bleu.entrainer());
             guerriersRouge.addAll(rouge.entrainer());
 
 
-            if (i>0)
-                System.out.println("*****ÉQUIPE BLEUE*****");
 
-
+            System.out.println("*****ÉQUIPE BLEUE*****");
             for (int y =0; y < guerriersBleu.size(); y++){
                 GuerrierUtilitaire.printUnite(guerriersBleu.get(y));
             }
 
-            if (i>0)
-                System.out.println("*****ÉQUIPE ROUGE*****");
 
+            System.out.println("*****ÉQUIPE ROUGE*****");
             for (int y =0; y < guerriersRouge.size(); y++){
                 GuerrierUtilitaire.printUnite(guerriersRouge.get(y));
             }
