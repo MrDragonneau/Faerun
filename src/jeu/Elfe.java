@@ -5,11 +5,24 @@ package jeu;
  */
 public class Elfe extends Guerrier{
 
+    //CONSTANTES
+    private static final int RESSOURCES = 2;
+
+    //getters
     /**
      * Réecriture de la fonction getForce, un {@link Elfe} multiplie par deux sa force
      */
     @Override
     public int getForce(){
         return super.getForce()*2;
+    }
+
+    /**
+     * Renvoie la quantité de ressources nécessaire pour entrainer un {@link Elfe}
+     * @return <code>RESSOURCES</code>
+     */
+    @Override
+    public int getRessourcesPourEntrainement(){
+        return RESSOURCES;
     }
 }

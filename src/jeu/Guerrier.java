@@ -64,7 +64,7 @@ public abstract class Guerrier {
      * @return <code>couleur</code>
      */
     public Couleur getCouleur(){
-        return chateau.getCouleur();
+            return chateau.getCouleur();
     }
 
 
@@ -108,7 +108,10 @@ public abstract class Guerrier {
      * @return getCouleur() == Couleur.BLEUE (<code>true</code> ou <code>false</code>)
      */
     public boolean estBleu(){
-        return getCouleur() == Couleur.BLEUE;
+        if (chateau != null)
+            return getCouleur() == Couleur.BLEUE;
+        else
+            return false;
     }
 
 
@@ -118,7 +121,10 @@ public abstract class Guerrier {
      * @return getCouleur() == Couleur.ROUGE (<code>true</code> ou <code>false</code>)
      */
     public boolean estRouge(){
-        return getCouleur() == Couleur.ROUGE;
+        if (chateau != null)
+            return getCouleur() == Couleur.ROUGE;
+        else
+            return false;
     }
 
 
