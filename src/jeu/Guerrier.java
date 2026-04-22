@@ -63,8 +63,12 @@ public abstract class Guerrier {
      * Renvoie la couleur du chateau auquel le {@link Guerrier} appartient
      * @return <code>couleur</code>
      */
-    public Couleur getCouleur(){
+    public Couleur getCouleur() throws CouleurException{
+        if (chateau == null) {
+            throw new CouleurException("Le guerrier ne fait pas parti d'un chateau");
+        } else {
             return chateau.getCouleur();
+        }
     }
 
 

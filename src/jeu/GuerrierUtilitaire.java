@@ -32,12 +32,12 @@ public class GuerrierUtilitaire {
      * @param unite
      */
     public static void printUnite(Guerrier unite){
-        if (unite.estBleu() || unite.estRouge()){
+        try{
             System.out.println("Force : " + unite.getForce() +
                     ", Points de vie : " + unite.getPointsDeVie() +
                     ", Coût d'entrainement : " + unite.getRessourcesPourEntrainement() +
                     ", Couleur : " + unite.getCouleur());
-        }else {
+        }catch (CouleurException e){
             System.out.println("Force : " + unite.getForce() +
                     ", Points de vie : " + unite.getPointsDeVie() +
                     ", Coût d'entrainement : " + unite.getRessourcesPourEntrainement());
