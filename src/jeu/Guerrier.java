@@ -16,6 +16,7 @@ public abstract class Guerrier {
     //variable
     private int pointsDeVie;
     private Chateau chateau;
+    private Carreau carreau;
 
 
 
@@ -76,11 +77,17 @@ public abstract class Guerrier {
     //setters
 
     /**
-     * Attribuer le paramètre pointsDeVie a la variable pointsDeVie d'un {@link Guerrier}
+     * Attribuer le paramètre pointsDeVie a la variable pointsDeVie d'un {@link Guerrier}, si la
+     * variable passée en paramètre est supérieure à la limite max de point de vie alors l'attribut
+     * poinDeVie seras égale à la limite max
      * @param pointsDeVie
      */
     private void setPointsDeVie(int pointsDeVie) {
-        this.pointsDeVie = pointsDeVie;
+        if (pointsDeVie <= PVMAXBASE){
+            this.pointsDeVie = pointsDeVie;
+        }else {
+            this.pointsDeVie = PVMAXBASE;
+        }
     }
 
 
@@ -93,6 +100,13 @@ public abstract class Guerrier {
         this.chateau = chateau;
     }
 
+    /**
+     * Attribuer le paramètre carreau a la variable carreau d'un {@link Guerrier}
+     * @param carreau
+     */
+    public void setCarreau(Carreau carreau) {
+        this.carreau = carreau;
+    }
 
 
     //autres méthodes
