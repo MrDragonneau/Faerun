@@ -120,4 +120,11 @@ public class Chateau {
     public boolean estRouge(){
         return couleur == Couleur.ROUGE;
     }
+
+    @Override
+    public String toString() {
+        return "Chateau " + couleur +
+                ", contient " + ressources + " ressources et "
+                + guerriersNovice.size() + " guerriers novice";
+    }
 }

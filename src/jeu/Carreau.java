@@ -125,6 +125,7 @@ public class Carreau {
 
 
     public void lanceCombat(){
+        //TODO le programme crash au bout du dixième tour
 
         while (this.estChampDeBataille()){
             //parcourir une fois la liste bleue, pour chaque guerrier, attaquer le premier guerrier de la liste rouge

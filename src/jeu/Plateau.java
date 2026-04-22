@@ -80,7 +80,7 @@ public class Plateau {
      */
     public void deplaceGuerriers() {
 
-        for (int i = longueur; i >= 0; i--) {
+        for (int i = longueur-1; i >= 0; i--) {
             if (!carreaux.get(i).estChampDeBataille() && carreaux.get(i).estBleu()) {
                 ArrayList<Guerrier> guerriersBleus = carreaux.get(i).retirerGuerriersBleus();
                 if (i + 1 < longueur) {
@@ -91,10 +91,11 @@ public class Plateau {
         }
 
         for (int i = 0; i < longueur; i++) {
+            //TODO les guerriers rouge n'avancent pas
             if (!carreaux.get(i).estChampDeBataille() && carreaux.get(i).estRouge()) {
                 ArrayList<Guerrier> guerriersRouges = carreaux.get(i).retirerGuerriersRouges();
-                if (i - 1 >= longueur) {
-                    carreaux.get(i + 1).ajoutGuerriersRouges(guerriersRouges);
+                if (i - 2 >= longueur) {
+                    carreaux.get(i - 1).ajoutGuerriersRouges(guerriersRouges);
                 }
 
             }

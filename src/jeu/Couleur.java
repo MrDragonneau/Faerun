@@ -1,7 +1,7 @@
 package jeu;
 
 public enum Couleur {
-    BLEUE("bleue"),
+    BLEUE("bleu"),
     ROUGE("rouge");
 
     private String libelle;
