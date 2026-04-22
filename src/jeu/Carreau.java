@@ -5,12 +5,13 @@ import java.util.ArrayList;
 public class Carreau {
 
     //attributs
-    ArrayList<Guerrier> guerriersBleus = new ArrayList<>();
-    ArrayList<Guerrier> guerriersRouges = new ArrayList<>();
+    ArrayList<Guerrier> guerriersBleus;
+    ArrayList<Guerrier> guerriersRouges;
 
     //constructeur
     public Carreau(){
-
+        this.guerriersBleus = new ArrayList<>();
+        this.guerriersRouges = new ArrayList<>();
     }
 
 
@@ -34,7 +35,7 @@ public class Carreau {
 
     //autres méthodes
     /**
-     * Ajoute les guerriers bleus de la liste de {@link Guerrier} passé en paramètre à
+     * Ajoute les guerriers bleus contenus dans la liste de {@link Guerrier} passé en paramètre à
      * la liste des {@link Guerrier} bleus présents sur le carreau
      * @param guerriersBleus ({@link ArrayList}<{@link Guerrier}>)
      */
@@ -48,7 +49,7 @@ public class Carreau {
     }
 
     /**
-     * Ajoute les guerriers rouges de la liste de {@link Guerrier} passé en paramètre à
+     * Ajoute les guerriers rouges contenus dans la liste de {@link Guerrier} passé en paramètre à
      * la liste des {@link Guerrier} rouges présents sur le carreau
      * @param guerriersRouges ({@link ArrayList}<{@link Guerrier}>)
      */
@@ -61,48 +62,88 @@ public class Carreau {
         }
     }
 
-
-    public void retirerGuerriersBleus(ArrayList<Guerrier> guerriersARetirer){
-        for (int i = 0; i < guerriersARetirer.size(); i++) {
-            try{
-                if (guerriersARetirer.get(i).getCouleur() == Couleur.BLEUE){
-                    this.guerriersBleus.remove(guerriersARetirer.get(i));
-                }}catch (CouleurException ignored){}
-        }
+    /**
+     *  Retire les guerriers bleus contenus sur le carreau et renvoie
+     *      * la liste des {@link Guerrier} rouges précédemment présents sur le carreau
+     */
+    public ArrayList<Guerrier> retirerGuerriersBleus(){
+        ArrayList<Guerrier> guerriersRetires = new ArrayList<>(guerriersBleus);
+        guerriersBleus.clear();
+        return guerriersRetires;
     }
 
-
-    public void retirerGuerriersRouges(ArrayList<Guerrier> guerriersARetirer){
-        for (int i = 0; i < guerriersARetirer.size(); i++) {
-            try{
-                if (guerriersARetirer.get(i).getCouleur() == Couleur.ROUGE){
-                    this.guerriersBleus.remove(guerriersARetirer.get(i));
-                }}catch (CouleurException ignored){}
-        }
+    /**
+     * Retire les guerriers rouges contenus sur le carreau et renvoie
+     * la liste des {@link Guerrier} rouges précédemment présents sur le carreau
+     *
+     */
+    public ArrayList<Guerrier> retirerGuerriersRouges(){
+        ArrayList<Guerrier> guerriersRetires = new ArrayList<>(guerriersRouges);
+        guerriersBleus.clear();
+        return guerriersRetires;
     }
 
-
+    /**
+     * Retire le {@link Guerrier} passé en paramètre à la liste des {@link Guerrier} de la case
+     * @param guerrier
+     */
     public void supprimerGuerrier(Guerrier guerrier){
+        try{
+            if (guerrier.getCouleur()==Couleur.ROUGE) {
+                guerriersRouges.remove(guerrier);
+            }else {
+                guerriersBleus.remove(guerrier);
+            }
+        }catch (CouleurException ignored){}
 
     }
 
-    public void estRouge(){
-
+    /**
+     * Renvoie true si des {@link Guerrier} rouge sont présents sur la case, false dans tous les autres cas
+     * @return !guerriersRouges.isEmpty() (<code>true</code> ou <code>false</code>)
+     */
+    public boolean estRouge(){
+        return !guerriersRouges.isEmpty();
     }
 
-
-    public void estBleu(){
-
+    /**
+     * Renvoie true si des {@link Guerrier} bleu sont présents sur la case, false dans tous les autres cas
+     * @return !guerriersBleus.isEmpty() (<code>true</code> ou <code>false</code>)
+     */
+    public boolean estBleu(){
+        return !guerriersBleus.isEmpty();
     }
 
-
-    public void estChampDeBataille(){
-
+    /**
+     * Renvoie true si des {@link Guerrier} rouge et des {@link Guerrier} bleu sont présents sur la case,
+     * false dans tous les autres cas
+     * @return estBleu()&&estRouge() (<code>true</code> ou <code>false</code>)
+     */
+    public boolean estChampDeBataille(){
+        return estBleu()&&estRouge();
     }
 
 
     public void lanceCombat(){
 
+        while (this.estChampDeBataille()){
+            //parcourir une fois la liste bleue, pour chaque guerrier, attaquer le premier guerrier de la liste rouge
+            //si l'un des guerriers n'a plus de vie, il est supprimé de la liste de laquelle il faisait partie.
+            for (int i = 0; i < guerriersBleus.size(); i++) {
+                guerriersBleus.get(i).attaquer(guerriersRouges.getFirst());
+                if (!guerriersRouges.getFirst().estVivant()){
+                    guerriersRouges.remove(guerriersRouges.getFirst());
+                }
+            }
+            //parcourir une fois la liste rouge, pour chaque guerrier, attaquer le premier guerrier de la liste bleue
+            //si l'un des guerriers n'a plus de vie, il est supprimé de la liste de laquelle il faisait partie.
+            for (int i = 0; i < guerriersRouges.size(); i++) {
+                guerriersRouges.get(i).attaquer(guerriersBleus.getFirst());
+                if (!guerriersBleus.getFirst().estVivant()){
+                    guerriersBleus.remove(guerriersBleus.getFirst());
+                }
+            }
+        }
     }
 
 
