@@ -25,7 +25,7 @@ public class ChefNain extends Nain{
      * @param degats
      */
     @Override
-    protected void subirDegats(int degats){
+    public void subirDegats(int degats){
         super.subirDegats(degats/2);
     }
 }

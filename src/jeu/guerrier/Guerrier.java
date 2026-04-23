@@ -170,7 +170,7 @@ public abstract class Guerrier {
      * Permet à un {@link Guerrier} de subir des dégâts, set la variable <code>pointsDeVie</code> à 0 si les dégâts subits sont supérieurs aux points de vie
      * @param degats
      */
-    protected void subirDegats(int degats){
+    public void subirDegats(int degats){
         //Si les dégâts sont supérieurs aux points de vie alors les points de vie sont mis à 0 (pour éviter les valeurs négatives).
         //Sinon, on soustrait les dégâts aux points de vie.
         if ((getPointsDeVie()-degats)<=0)

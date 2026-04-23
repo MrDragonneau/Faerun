@@ -10,7 +10,7 @@ public class Nain extends Guerrier{
      * @param degats
      */
     @Override
-    protected void subirDegats(int degats){
+    public void subirDegats(int degats){
         super.subirDegats(degats/2);
     }
 }
