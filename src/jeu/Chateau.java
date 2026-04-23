@@ -24,7 +24,9 @@ public class Chateau {
 
 
     //Constructeur
-
+    /**
+     * Constructeur de la classe {@link Chateau}
+     */
     public Chateau(Couleur couleur) {
         this.couleur = couleur;
         ressources = RESSOURCESINITIAL;
@@ -121,7 +123,14 @@ public class Chateau {
         return couleur == Couleur.ROUGE;
     }
 
+
     @Override
+    /**
+     * Réécriture de la fonction toString(), un chateau renvoie maintenant ses informations
+     * @return  "Chateau " + couleur +
+     *                 ", contient " + ressources + " ressources et "
+     *                 + guerriersNovice.size() + " guerriers novice" <code>String</code>
+     */
     public String toString() {
         return "Chateau " + couleur +
                 ", contient " + ressources + " ressources et "

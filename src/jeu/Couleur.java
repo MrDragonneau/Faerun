@@ -1,5 +1,8 @@
 package jeu;
 
+/**
+ * Énumération de couleurs, rouge et bleu
+ */
 public enum Couleur {
     BLEUE("bleu"),
     ROUGE("rouge");

@@ -1,5 +1,8 @@
 package jeu;
 
+/**
+ * Classe de test
+ */
 public class TestGuerrier {
     public static void main(String[] args) {
         Guerrier n1 = new Nain();

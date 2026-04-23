@@ -21,7 +21,9 @@ public abstract class Guerrier {
 
 
     //constructeurs
-
+    /**
+     * Constructeur de la classe {@link Guerrier}
+     */
     public Guerrier(){
         pointsDeVie = 100;
     }

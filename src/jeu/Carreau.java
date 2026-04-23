@@ -2,6 +2,10 @@ package jeu;
 
 import java.util.ArrayList;
 
+/**
+ * Classe carreaux permettant à des guerriers de se battre sur un carreau.
+ * Chaque carreau comprend une liste de {@link Guerrier} bleus et une liste de {@link Guerrier} rouges.
+ */
 public class Carreau {
 
     //attributs
@@ -9,6 +13,10 @@ public class Carreau {
     ArrayList<Guerrier> guerriersRouges;
 
     //constructeur
+
+    /**
+     * Constructeur de la classe {@link Carreau}
+     */
     public Carreau(){
         this.guerriersBleus = new ArrayList<>();
         this.guerriersRouges = new ArrayList<>();
@@ -124,6 +132,9 @@ public class Carreau {
     }
 
 
+    /**
+     * Permet aux listes de {@link Guerrier} présent sur le carreau de se battre
+     */
     public void lanceCombat(){
             //parcourir une fois la liste bleue, pour chaque guerrier, attaquer le premier guerrier de la liste rouge
             //si l'un des guerriers n'a plus de vie, il est supprimé de la liste de laquelle il faisait partie.

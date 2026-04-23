@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * Classe de test
+ */
 public class TestEtape3 {
     public static void main(String[] args) {
         //déclaration de deux châteaux

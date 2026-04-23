@@ -1,5 +1,8 @@
 package jeu;
 
+/**
+ * Énumération de style bash pour ajouter des couleurs à l'affichage
+ */
 public enum CouleurTexte {
     BASE("\033[0m"),
     ROUGE("\033[0;31m"),

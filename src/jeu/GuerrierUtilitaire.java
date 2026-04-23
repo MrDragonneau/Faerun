@@ -2,6 +2,9 @@ package jeu;
 
 import java.util.Random;
 
+/**
+ * Classe Utilitaire pour le bon fonctionnement de la classe {@link Guerrier}
+ */
 public class GuerrierUtilitaire {
 
     /**
