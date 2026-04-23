@@ -91,10 +91,10 @@ public class Plateau {
         }
 
         for (int i = 0; i < longueur; i++) {
-            //TODO les guerriers rouge n'avancent pas
+
             if (!carreaux.get(i).estChampDeBataille() && carreaux.get(i).estRouge()) {
                 ArrayList<Guerrier> guerriersRouges = carreaux.get(i).retirerGuerriersRouges();
-                if (i - 2 >= longueur) {
+                if (i - 1 >= 0) {
                     carreaux.get(i - 1).ajoutGuerriersRouges(guerriersRouges);
                 }
 
