@@ -2,7 +2,6 @@ package jeu.guerrier;
 
 import jeu.*;
 import jeu.enumeration.Couleur;
-import jeu.plateau.Carreau;
 import jeu.plateau.Chateau;
 
 /**
