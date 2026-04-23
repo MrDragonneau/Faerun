@@ -128,17 +128,21 @@ public class Carreau {
             //parcourir une fois la liste bleue, pour chaque guerrier, attaquer le premier guerrier de la liste rouge
             //si l'un des guerriers n'a plus de vie, il est supprimé de la liste de laquelle il faisait partie.
             for (int i = 0; i < guerriersBleus.size(); i++) {
-                guerriersBleus.get(i).attaquer(guerriersRouges.getFirst());
-                if (!guerriersRouges.getFirst().estVivant()){
-                    guerriersRouges.remove(guerriersRouges.getFirst());
+                if (!guerriersRouges.isEmpty()) {
+                    guerriersBleus.get(i).attaquer(guerriersRouges.getFirst());
+                    if (!guerriersRouges.getFirst().estVivant()) {
+                        guerriersRouges.remove(guerriersRouges.getFirst());
+                    }
                 }
             }
             //parcourir une fois la liste rouge, pour chaque guerrier, attaquer le premier guerrier de la liste bleue
             //si l'un des guerriers n'a plus de vie, il est supprimé de la liste de laquelle il faisait partie.
             for (int i = 0; i < guerriersRouges.size(); i++) {
-                guerriersRouges.get(i).attaquer(guerriersBleus.getFirst());
-                if (!guerriersBleus.getFirst().estVivant()){
-                    guerriersBleus.remove(guerriersBleus.getFirst());
+                if (!guerriersBleus.isEmpty()) {
+                    guerriersRouges.get(i).attaquer(guerriersBleus.getFirst());
+                    if (!guerriersBleus.getFirst().estVivant()) {
+                        guerriersBleus.remove(guerriersBleus.getFirst());
+                    }
                 }
             }
     }
