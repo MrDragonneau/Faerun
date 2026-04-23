@@ -57,8 +57,13 @@ public class Application {
             //1er ligne
             System.out.print("        |");
             for (int y = 0; y<longueur; y++){
-                System.out.print(
-                          "   C" + (y+1) + "    |");
+                if (y<9) {
+                    System.out.print(
+                            "   C" + (y + 1) + "    |");
+                }else {
+                    System.out.print(
+                            "   C" + (y + 1) + "   |");
+                }
             }
             System.out.print("       ");
             //2eme ligne
@@ -100,6 +105,17 @@ public class Application {
             plateau.lanceCombat();
 
             i++;
+        }
+
+
+        //fin de la partie
+        System.out.print("\n ##### FIN DE LA PARTIE #####");
+        if (plateau.getGagnant() == Couleur.BLEUE){
+            System.out.println("\nLes bleus ont remporté la victoire !!");
+        }else if (plateau.getGagnant() == Couleur.ROUGE){
+            System.out.println("\nLes rouges ont remporté la victoire !!");
+        }else{
+            System.out.println("\nHow did we get here ??");
         }
 
     }
