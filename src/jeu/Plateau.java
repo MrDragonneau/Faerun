@@ -43,7 +43,7 @@ public class Plateau {
      * @return <code>carreaux.getFirst()</code>
      */
     private Carreau getDepartBleu() {
-        return carreaux.getFirst();
+        return carreaux.get(0);
     }
 
     /**

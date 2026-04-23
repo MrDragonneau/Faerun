@@ -79,7 +79,7 @@ public class Carreau {
      */
     public ArrayList<Guerrier> retirerGuerriersRouges(){
         ArrayList<Guerrier> guerriersRetires = new ArrayList<>(guerriersRouges);
-        guerriersBleus.clear();
+        guerriersRouges.clear();
         return guerriersRetires;
     }
 
@@ -125,9 +125,6 @@ public class Carreau {
 
 
     public void lanceCombat(){
-        //TODO le programme crash au bout du dixième tour
-
-        while (this.estChampDeBataille()){
             //parcourir une fois la liste bleue, pour chaque guerrier, attaquer le premier guerrier de la liste rouge
             //si l'un des guerriers n'a plus de vie, il est supprimé de la liste de laquelle il faisait partie.
             for (int i = 0; i < guerriersBleus.size(); i++) {
@@ -144,7 +141,6 @@ public class Carreau {
                     guerriersBleus.remove(guerriersBleus.getFirst());
                 }
             }
-        }
     }
 
 
