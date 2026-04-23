@@ -1,4 +1,4 @@
-package jeu;
+package jeu.guerrier;
 
 /**
  * Classe ChefElfe héritant de la classe {@link Elfe}, un chef elfe possède 2 fois la force d'un elfe classique

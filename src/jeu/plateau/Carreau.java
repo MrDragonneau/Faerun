@@ -1,4 +1,8 @@
-package jeu;
+package jeu.plateau;
+
+import jeu.CouleurException;
+import jeu.enumeration.Couleur;
+import jeu.guerrier.Guerrier;
 
 import java.util.ArrayList;
 

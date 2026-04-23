@@ -1,4 +1,6 @@
-package jeu;
+package jeu.guerrier;
+
+import jeu.CouleurException;
 
 import java.util.Random;
 

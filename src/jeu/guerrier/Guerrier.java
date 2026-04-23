@@ -1,4 +1,9 @@
-package jeu;
+package jeu.guerrier;
+
+import jeu.*;
+import jeu.enumeration.Couleur;
+import jeu.plateau.Carreau;
+import jeu.plateau.Chateau;
 
 /**
  * Classe guerrier permettant des combats entre deux guerriers avec gestion des points de vie de la force.
@@ -66,7 +71,7 @@ public abstract class Guerrier {
      * Renvoie la couleur du chateau auquel le {@link Guerrier} appartient
      * @return <code>couleur</code>
      */
-    public Couleur getCouleur() throws CouleurException{
+    public Couleur getCouleur() throws CouleurException {
         if (chateau == null) {
             throw new CouleurException("Le guerrier ne fait pas parti d'un chateau");
         } else {

@@ -1,7 +1,11 @@
 package jeu;
 
-import java.lang.reflect.Array;
-import java.util.ArrayList;
+import jeu.enumeration.Couleur;
+import jeu.enumeration.CouleurTexte;
+import jeu.guerrier.*;
+import jeu.plateau.Chateau;
+import jeu.plateau.Plateau;
+
 import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;

@@ -1,4 +1,8 @@
-package jeu;
+package jeu.tests;
+
+import jeu.enumeration.Couleur;
+import jeu.guerrier.*;
+import jeu.plateau.Chateau;
 
 import java.util.ArrayList;
 import java.util.Arrays;

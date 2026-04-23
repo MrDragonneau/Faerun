@@ -1,4 +1,9 @@
-package jeu;
+package jeu.tests;
+
+import jeu.guerrier.Elfe;
+import jeu.guerrier.Guerrier;
+import jeu.guerrier.GuerrierUtilitaire;
+import jeu.guerrier.Nain;
 
 /**
  * Classe de test

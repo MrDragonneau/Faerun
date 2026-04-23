@@ -1,4 +1,4 @@
-package jeu;
+package jeu.guerrier;
 
 /**
  * Classe Elfe héritant de la classe {@link Guerrier}, un elfe possède 2 fois la force d'un guerrier classique

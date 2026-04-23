@@ -1,4 +1,4 @@
-package jeu;
+package jeu.guerrier;
 
 /**
  * Classe ChefNain héritant de la classe {@link Nain}, un chef nain subit 2 fois moins de dégats qu'un nain classique

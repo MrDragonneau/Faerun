@@ -1,4 +1,4 @@
-package jeu;
+package jeu.enumeration;
 
 /**
  * Énumération de couleurs, rouge et bleu

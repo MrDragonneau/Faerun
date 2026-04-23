@@ -1,5 +1,8 @@
 package jeu;
 
+import jeu.guerrier.Guerrier;
+import jeu.guerrier.Nain;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class NainTest {

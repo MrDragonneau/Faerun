@@ -1,5 +1,7 @@
 package jeu;
 
+import jeu.guerrier.Elfe;
+import jeu.guerrier.Guerrier;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

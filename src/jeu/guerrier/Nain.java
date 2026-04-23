@@ -1,4 +1,4 @@
-package jeu;
+package jeu.guerrier;
 
 /**
  * Classe Nain héritant de la classe {@link Guerrier}, un nain subit 2 fois moins de dégats qu'un guerrier classique

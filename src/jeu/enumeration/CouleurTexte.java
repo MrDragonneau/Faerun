@@ -1,4 +1,4 @@
-package jeu;
+package jeu.enumeration;
 
 /**
  * Énumération de style bash pour ajouter des couleurs à l'affichage
