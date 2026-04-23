@@ -20,7 +20,7 @@ public class GuerrierUtilitaire {
 
     /**
      * Lance un nombre de dé correspondant au paramètre et renvoie la somme de tout les lancés
-     * @param nbLancers
+     * @param nbLancers <code>int</code>
      * @return <code>int</code> (somme de tout les lancés)
      */
     public static int de3(int nbLancers){
@@ -34,7 +34,7 @@ public class GuerrierUtilitaire {
 
     /**
      * Affiche les attributs d'un {@link Guerrier} (<code>force</code> et <code>pointsDeVie</code>)
-     * @param unite
+     * @param unite {@link Guerrier}
      */
     public static void printUnite(Guerrier unite){
         try{

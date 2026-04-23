@@ -7,7 +7,7 @@ public class Nain extends Guerrier{
 
     /**
      * Réecriture de la fonction subirDegats, un {@link Nain} divise par deux les dégats subits
-     * @param degats
+     * @param degats <code>int</code>
      */
     @Override
     public void subirDegats(int degats){

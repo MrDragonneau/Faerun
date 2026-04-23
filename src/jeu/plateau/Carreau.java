@@ -95,20 +95,6 @@ public class Carreau {
         return guerriersRetires;
     }
 
-    /**
-     * Retire le {@link Guerrier} passé en paramètre à la liste des {@link Guerrier} de la case
-     * @param guerrier
-     */
-    public void supprimerGuerrier(Guerrier guerrier){
-        try{
-            if (guerrier.getCouleur()==Couleur.ROUGE) {
-                guerriersRouges.remove(guerrier);
-            }else {
-                guerriersBleus.remove(guerrier);
-            }
-        }catch (CouleurException ignored){}
-
-    }
 
     /**
      * Renvoie true si des {@link Guerrier} rouge sont présents sur la case, false dans tous les autres cas

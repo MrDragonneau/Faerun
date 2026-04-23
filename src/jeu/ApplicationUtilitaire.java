@@ -24,7 +24,7 @@ public class ApplicationUtilitaire {
                 reponseUtilisateur = lec.nextInt();
                 lec.nextLine();
                 if (reponseUtilisateur != 5 && reponseUtilisateur != 10 && reponseUtilisateur != 15){
-                    System.out.print("Veuillez rentrer soit 5 soit 10 soit 15 ");;//on demande à l'utilisateur de rentrer une valeur valide
+                    System.out.print("Veuillez rentrer soit 5 soit 10 soit 15 ");//on demande à l'utilisateur de rentrer une valeur valide
 
                 }
             }

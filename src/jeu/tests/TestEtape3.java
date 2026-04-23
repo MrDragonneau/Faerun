@@ -19,10 +19,10 @@ public class TestEtape3 {
         System.out.println("Un chateau de couleur " + bleu.getCouleur() + " à été créé!");
         Chateau rouge = new Chateau(Couleur.ROUGE);
         System.out.println("Un chateau de couleur " + rouge.getCouleur() + " à été créé!");
-        System.out.println("");
+
 
         //déclaration de 10 guerriers
-        System.out.println("\n---------------Déclaration des guerriers---------------");
+        System.out.println("\n\n---------------Déclaration des guerriers---------------");
 
         Guerrier g1 = new Nain();
         Guerrier g2 = new Nain();

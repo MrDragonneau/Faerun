@@ -22,7 +22,7 @@ public class ChefNain extends Nain{
     //autres méthodes
     /**
      * Réecriture de la fonction subirDegats, un {@link ChefNain} divise par deux les dégats subits
-     * @param degats
+     * @param degats <code>int</code>
      */
     @Override
     public void subirDegats(int degats){

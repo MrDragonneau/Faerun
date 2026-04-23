@@ -21,7 +21,6 @@ public abstract class Guerrier {
     //variable
     private int pointsDeVie;
     private Chateau chateau;
-    private Carreau carreau;
 
 
 
@@ -87,7 +86,7 @@ public abstract class Guerrier {
      * Attribuer le paramètre pointsDeVie a la variable pointsDeVie d'un {@link Guerrier}, si la
      * variable passée en paramètre est supérieure à la limite max de point de vie alors l'attribut
      * poinDeVie seras égale à la limite max
-     * @param pointsDeVie
+     * @param pointsDeVie <code>int</code>
      */
     private void setPointsDeVie(int pointsDeVie) {
         if (pointsDeVie <= PVMAXBASE){
@@ -101,18 +100,10 @@ public abstract class Guerrier {
 
     /**
      * Attribuer le paramètre chateau a la variable chateau d'un {@link Guerrier}
-     * @param chateau
+     * @param chateau {@link Chateau}
      */
     public void setChateau(Chateau chateau){
         this.chateau = chateau;
-    }
-
-    /**
-     * Attribuer le paramètre carreau a la variable carreau d'un {@link Guerrier}
-     * @param carreau
-     */
-    public void setCarreau(Carreau carreau) {
-        this.carreau = carreau;
     }
 
 
@@ -127,36 +118,9 @@ public abstract class Guerrier {
     }
 
 
-
-    /**
-     * Renvoie true si la couleur du chateau auquel le {@link Guerrier} appartient est bleue, false dans tous les autres cas
-     * @return getCouleur() == Couleur.BLEUE (<code>true</code> ou <code>false</code>)
-     */
-    public boolean estBleu(){
-        if (chateau != null)
-            return getCouleur() == Couleur.BLEUE;
-        else
-            return false;
-    }
-
-
-
-    /**
-     * Renvoie true si la couleur du chateau auquel le {@link Guerrier} appartient est rouge, false dans tous les autres cas
-     * @return getCouleur() == Couleur.ROUGE (<code>true</code> ou <code>false</code>)
-     */
-    public boolean estRouge(){
-        if (chateau != null)
-            return getCouleur() == Couleur.ROUGE;
-        else
-            return false;
-    }
-
-
-
     /**
      * Permet à un {@link Guerrier} d'attaquer le {@link Guerrier} en paramètre, le {@link Guerrier} en paramètre subit les dégâts
-     * @param autreGuerrier
+     * @param autreGuerrier {@link Guerrier}
      */
     public void attaquer(Guerrier autreGuerrier){
         //Appel de la fonction subirDegats sur le Guerrier passé en paramètre avec un de3 de force
@@ -168,7 +132,7 @@ public abstract class Guerrier {
 
     /**
      * Permet à un {@link Guerrier} de subir des dégâts, set la variable <code>pointsDeVie</code> à 0 si les dégâts subits sont supérieurs aux points de vie
-     * @param degats
+     * @param degats <code>int</code>
      */
     public void subirDegats(int degats){
         //Si les dégâts sont supérieurs aux points de vie alors les points de vie sont mis à 0 (pour éviter les valeurs négatives).

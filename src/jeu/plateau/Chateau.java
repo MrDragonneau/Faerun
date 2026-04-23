@@ -22,7 +22,7 @@ public class Chateau {
     //variables
     private int ressources;
     private Couleur couleur;
-    private ArrayList<Guerrier> guerriersNovice = new ArrayList<Guerrier>();
+    private ArrayList<Guerrier> guerriersNovice = new ArrayList<>();
 
 
     //Constructeur
@@ -59,7 +59,7 @@ public class Chateau {
 
     /**
      * Permet d'ajouter le {@link Guerrier} en paramètre à la liste des <code>guerriersNovice</code>
-     * @param guerrier
+     * @param guerrier {@link Guerrier}
      */
     public void ajoutGuerrierNovice(Guerrier guerrier){
         guerriersNovice.add(guerrier);
@@ -72,7 +72,7 @@ public class Chateau {
      * dans la liste <code>guerriersNovice</code> en fonction des ressources
      * disponibles dans le château et du coût d'entrainement. Renvoie une liste des
      * {@link Guerrier} entrainés.
-     * @return
+     * @return {@link ArrayList}<{@link Guerrier}>
      */
     public ArrayList<Guerrier> entrainer(){
 
@@ -125,14 +125,11 @@ public class Chateau {
         return couleur == Couleur.ROUGE;
     }
 
-
-    @Override
     /**
      * Réécriture de la fonction toString(), un chateau renvoie maintenant ses informations
-     * @return  "Chateau " + couleur +
-     *                 ", contient " + ressources + " ressources et "
-     *                 + guerriersNovice.size() + " guerriers novice" <code>String</code>
+     * @return  <code>String</code> EXEMPLE: Chateau bleu, contient 1 ressource et 2 guerriers novice
      */
+    @Override
     public String toString() {
         return "Chateau " + couleur +
                 ", contient " + ressources + " ressources et "
