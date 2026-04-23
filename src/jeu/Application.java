@@ -47,10 +47,10 @@ public class Application {
 
         //initialisation de la partie
         int i = 0;
-        System.out.print("##### DEBUT DE LA PARTIE #####");
+        System.out.print(CouleurTexte.SOULIGNER_BLANC + "##### DEBUT DE LA PARTIE #####" + CouleurTexte.BASE);
         while (!plateau.estPartieTerminee()){
 
-            System.out.println("\nTour " + (i+1)+
+            System.out.println(CouleurTexte.SOULIGNER_VERT + "\n\nTour " + (i+1) + CouleurTexte.BASE +
                     "\n" + bleu + "\n" + rouge);
 
             //affichage du plateau
@@ -67,25 +67,25 @@ public class Application {
             }
             System.out.print("       ");
             //2eme ligne
-            System.out.print("\n  BLEU  |");
+            System.out.print(CouleurTexte.BLEU + "\n  BLEU  "+  CouleurTexte.BASE +"|");
             for (int y = 0; y<longueur; y++){
                 if (plateau.getCarreaux().get(y).estBleu()) {
-                    System.out.print(" " + plateau.getCarreaux().get(y).getGuerrierBleus().size() + " bleu  |");
+                    System.out.print(" " + plateau.getCarreaux().get(y).getGuerrierBleus().size() +CouleurTexte.BLEU+ " bleu  "+CouleurTexte.BASE+"|");
                 }else if (plateau.getCarreaux().get(y).estRouge()){
-                    System.out.print(" " + plateau.getCarreaux().get(y).getGuerrierRouges().size()+ " rouge |");
+                    System.out.print(" " + plateau.getCarreaux().get(y).getGuerrierRouges().size()+ CouleurTexte.ROUGE+" rouge "+CouleurTexte.BASE+"|");
 
                 }else{
                     System.out.print("         |");
                 }
             }
-            System.out.print(" ROUGE ");
+            System.out.print(CouleurTexte.ROUGE + " ROUGE " + CouleurTexte.BASE);
 
             //3eme ligne
 
             System.out.print("\n        |");
             for (int y = 0; y<longueur; y++){
                 if (plateau.getCarreaux().get(y).estChampDeBataille()){
-                    System.out.print(" " + plateau.getCarreaux().get(y).getGuerrierRouges().size()+ " rouge |");
+                    System.out.print(" " + plateau.getCarreaux().get(y).getGuerrierRouges().size()+ CouleurTexte.ROUGE+" rouge "+CouleurTexte.BASE+"|");
                 }else{
                     System.out.print("         |");
                 }
@@ -109,11 +109,11 @@ public class Application {
 
 
         //fin de la partie
-        System.out.print("\n ##### FIN DE LA PARTIE #####");
+        System.out.print(CouleurTexte.SOULIGNER_BLANC + "\n\n ##### FIN DE LA PARTIE #####" + CouleurTexte.BASE);
         if (plateau.getGagnant() == Couleur.BLEUE){
-            System.out.println("\nLes bleus ont remporté la victoire !!");
+            System.out.println(CouleurTexte.BLEU + "\nLes bleus ont remporté la victoire !!" + CouleurTexte.BASE);
         }else if (plateau.getGagnant() == Couleur.ROUGE){
-            System.out.println("\nLes rouges ont remporté la victoire !!");
+            System.out.println(CouleurTexte.ROUGE + "\nLes \\033[0;31m rouges ont remporté la victoire !!" + CouleurTexte.BASE);
         }else{
             System.out.println("\nHow did we get here ??");
         }
